@@ -132,16 +132,20 @@ class RedSocial:
         n = self.num_personas()
         grupo = [-1] * n
         actual = 0
-        for s in range(n):
-            if grupo[s] != - 1: continue
-            grupo[s] = actual
-            pila = [s]
-            while pila:
+        #1. Buscamos una componente sin etiquetar:
+        for i in range(n):
+            if grupo[i] != -1: continue 
+            #ENCONTRADA! -> preparamos recorrido de la componente:
+            grupo[i] = actual 
+            pila = [i]
+            #recorremos la componente conexa:
+            while pila: 
                 u = pila.pop()
-                for v in self._ady(u):
-                    if grupo(u) == -1:
-                        grupo[v] = actual
-                        pila.append(v)
+                for v in self._ady[u]:
+                    #si hay algun nodo sin etiquetar lo etiquetamos:
+                    if grupo[v] != -1: continue
+                    grupo[v] = actual
+                    pila.append(v)
             actual += 1
         return grupo
 
@@ -174,7 +178,7 @@ class RedSocial:
         dist = [-1] * n
         dist[origen] = 0
         padre = [-1] * n
-        cola = deque(origen)
+        cola = deque[(origen)]
         while cola:
             u = cola.popleft()
             for v in self._ady[u]:
@@ -206,8 +210,17 @@ class RedSocial:
         [a] si a == b; [] si no están conectados. Usa _bfs y sigue `padre`
         hacia atrás desde b; luego dale la vuelta. Coste: O(n + m).
         """
-        v = self.ady(a)
-        u = self.ady(b)
+        u, v = self._id(a), self._id(b)
+        dist, padre = self._bfs(u)
+        if dist[v] == -1:               # no están en el mismo grupo
+            return []
+        res = []
+        while v != -1:                  # de b hacia atrás hasta pasar por a
+            res.append(self._nombres[v])
+            v = padre[v]
+        res.reverse()                   # ahora va de a a b
+        return res
+            
         
 
     # -------------------------------------------------------- Ejercicio extra
