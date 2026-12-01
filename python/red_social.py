@@ -104,14 +104,12 @@ class RedSocial:
         Pista: pasa los amigos de b a un set y recorre los de a.
         Coste: O(grado(a) + grado(b)) esperado. Nada de dos bucles anidados.
         """
+        amigos_a = self.amigos(a)
+        amigos_b = set(self.amigos(b))
         res = []
-        v = self._id(a)
-        u = self._id(b)
-        lista_ady_a = self._ady[v]
-        lista_ady_b = self._ady[u]
-        
-        for i in lista_ady_a:
-            if i in lista_ady_b: res.append(self._nombres(i))
+        for p in amigos_a:
+            if p in amigos_b:
+                res.append(p)
         return res
 
 
